@@ -1,0 +1,3 @@
+/* Hochgebirge: verteilt die Aufgaben auf die Bauteile. Jedes Bauteil meldet sich mit BERG.push({bauen,schritt(dt),beruehrung(s)}); beruehrung true = schon behandelt. */
+const BERG=[];GA.bauen=async()=>{for(const u of ['js/hochgebirge-wasser.js','js/hochgebirge-wald.js','js/hochgebirge-bauten.js','js/hochgebirge-leben.js']){await new Promise(a=>{const e=document.createElement('script');e.src=u;e.onload=a;e.onerror=()=>{console.warn(u+' fehlt noch');a();};document.head.append(e);});}for(const t of BERG)if(t.bauen)try{await t.bauen();}catch(e){console.error('Bauteil:',e);}};
+GA.schritt=dt=>{for(const t of BERG)if(t.schritt)t.schritt(dt);};GA.beruehrung=s=>BERG.some(t=>t.beruehrung&&t.beruehrung(s));

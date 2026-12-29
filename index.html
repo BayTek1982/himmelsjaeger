@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0b2230"><link rel="icon" href="symbol.png"><title>Himmelsjäger</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#0b2230;overflow:hidden;font-family:"Segoe UI",system-ui,sans-serif;color:#f4f7f5}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
+.weg{display:none!important}.foto #hud,.foto #hilfe,.foto #msg{display:none}
+#hud{position:fixed;left:28px;bottom:24px;font-size:17px;text-shadow:0 1px 6px #0009;font-variant-numeric:tabular-nums}#hud b{font-size:27px;font-weight:600}#hud i{display:inline-block;width:110px;height:5px;border-radius:3px;background:linear-gradient(90deg,#ffd27a var(--v),#fff4 var(--v));vertical-align:middle}
+#msg{position:fixed;top:12%;left:0;right:0;text-align:center;font-size:30px;font-weight:600;text-shadow:0 2px 14px #000b;opacity:0;transition:opacity .4s;pointer-events:none}#msg.an{opacity:1}
+#hilfe{position:fixed;right:28px;bottom:24px;font-size:14px;text-shadow:0 1px 5px #000b;opacity:.85}
+#diag{position:fixed;left:8px;top:6px;font:12px monospace;text-shadow:0 0 3px #000}
+.tafel{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:0 6vw 9vh;background:linear-gradient(0deg,#04141ee0,#04141e66 45%,#04141e00 75%)}
+h1{font-size:clamp(38px,5.4vw,76px);font-weight:700;letter-spacing:-.02em;margin:0;line-height:1}.tafel p{font-size:18px;max-width:58ch;line-height:1.5;margin:14px 0 22px}
+.reihe{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}button,select{font:inherit;font-size:16px;color:#f4f7f5;background:#ffffff1f;border:1px solid #ffffff3d;border-radius:8px;padding:9px 15px;cursor:pointer}select option{color:#111}button:hover{background:#ffffff38}button:focus-visible,select:focus-visible{outline:3px solid #ffd27a}
+.los{background:#ffd27a;color:#1d2a20;border-color:#ffd27a;font-weight:650;font-size:20px;padding:13px 30px}.los:hover{background:#ffe0a0}
+#laden{position:fixed;inset:0;background:#0b2230;display:flex;flex-direction:column;justify-content:flex-end;padding:0 6vw 12vh}#laden div{height:4px;background:#fff2;margin-top:22px;max-width:520px}#balken{display:block;height:100%;width:0;background:#ffd27a;transition:width .2s}
+label{font-size:15px;display:flex;gap:8px;align-items:center}
+.gebiet[aria-current=true]{background:#ffd27a2e;border-color:#ffd27a;font-weight:650}.reihe>span{font-size:15px;opacity:.85;margin-right:4px}
+</style></head><body>
+<canvas id="cv"></canvas><div id="hud"></div><div id="msg"></div><div id="diag"></div><div id="hilfe">Esc: Pause und Steuerung</div>
+<div id="laden"><h1>Himmelsjäger</h1><span id="ladetext" style="margin-top:14px">Wird geladen …</span><div><span id="balken"></span></div></div>
+<div id="start" class="tafel weg"><h1 class="gname"></h1><p id="gtext"></p><div class="reihe gebiete"></div><div class="reihe"><button class="los">Abheben</button></div></div>
+<div id="pause" class="tafel weg"><h1>Pause</h1><p>Maus: lenken · W oder Umschalt: schneller · S oder Leertaste: langsamer · Q: Rolle · R: Looping · V: Cockpit · C: nach hinten schauen · H: Anzeigen ausblenden · 1 bis 6: Ort wechseln</p><div class="reihe" id="orte"></div><div class="reihe gebiete"></div><div class="reihe"><button class="los">Weiterfliegen</button><label>Grafik <select id="stufe"><option value="0">Niedrig</option><option value="1">Mittel</option><option value="2">Hoch</option><option value="3">Sehr hoch</option></select></label><label><input type="checkbox" id="umkehr"> Hoch und runter tauschen</label></div></div>
+<script>
+if(matchMedia('(pointer:coarse)').matches&&!matchMedia('(any-pointer:fine)').matches){document.getElementById('laden').innerHTML='<h1>Himmelsjäger</h1><p style="font-size:18px;line-height:1.5;margin:14px 0 0">Dieses Spiel braucht einen PC mit Maus und Tastatur.</p>';window.stop();throw 'nur PC'}
+{const F=window.fetch.bind(window);window.fetch=async(u,o)=>{if(typeof u!=='string'||!u.endsWith('.bin'))return F(u,o);const r=await F(u+'.gz',o);return r.ok?new Response(r.body.pipeThrough(new DecompressionStream('gzip'))):r}}
+</script>
+<script src="js/basis.js"></script><script src="js/gebiete.js"></script><script src="js/meer.js"></script><script src="js/texturen.js"></script><script src="js/wolken.js"></script><script src="js/flugzeug.js"></script><script src="js/flug.js"></script><script src="js/welt.js"></script><script src="js/boden.js"></script><script src="js/pflanzen.js"></script><script src="js/fluss.js"></script><script src="js/ferne.js"></script><script src="js/leben.js"></script><script src="js/main.js"></script>
+</body></html>
