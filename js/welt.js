@@ -22,7 +22,7 @@ async function ladeWelt(pr){
 let WU=null;const LICHTF=`uniform vec3 uSun,uSC,uAmb,uCam;uniform float uT;uniform sampler2D uF;${FOGF}${WOLKF}
 vec3 lin(vec3 c){return c*c*(c*.305306+.682171)+c*.012523;}
 float ign(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}
-vec3 himmel(vec3 N){return uAmb*(.80+.48*N.y)+vec3(.040,.055,.022)*uSC*.33*(.5-.5*N.y);}`;
+vec3 himmel(vec3 N){return uAmb*(.80+.48*N.y)+${VUL?'vec3(.045,.036,.034)':WUE?'vec3(.075,.036,.016)':'vec3(.040,.055,.022)'}*uSC*.33*(.5-.5*N.y);}`;
 function lichtU(){const U=WM.uniforms;return WU={uSun:U.uSun,uSC:U.uSC,uAmb:U.uAmb,uCam:U.uCam,uSky:U.uSky,uFogD:U.uFogD,uFl:U.uFl,uSh:U.uSh,uT:seaU.uT,uF:{value:texFoam}};}
 /* ================= FELSBERÜHRUNG ================= */
 const imFels=(x,y,z,r=0)=>{for(const b of WELT.boegen){if(y>b.h*1.15)continue;const dx=x-b.x,dz=z-b.z;if(dx*dx+dz*dz>(b.l+20)**2)continue;const c=Math.cos(b.dreh),s=Math.sin(b.dreh),X=dx*c-dz*s,Z=dx*s+dz*c,t=1-.34*clamp(y/b.h,0,1)**1.6;if((Math.abs(X)/(b.l*1.08*t+r))**2.6+(Math.abs(Z)/(b.b*1.08*t+r))**2.4<.92&&!(b.r&&Math.hypot(X,(y-b.y)/1.25)<b.r*1.06-r))return true;}return false;};
